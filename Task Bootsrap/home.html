@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Task Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Task Manager</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <ul class="navbar-nav align-items-md-center gap-md-1">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="tasks.html">Tasks</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item ms-md-2">
+            <a class="btn btn-danger btn-sm px-3 py-2" href="register.html">Register</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <header class="bg-secondary text-white py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-bold">Stay Organized.<br>Get Things Done.</h1>
+          <div class="row">
+            <div class="col-2 col-md-1">
+              <hr class="border-danger border-2 opacity-100 my-3">
+            </div>
+          </div>
+          <p class="mb-4">
+            Task Manager helps you organize your daily tasks, set priorities,
+            and keep track of your progress.
+          </p>
+          <a href="register.html" class="btn btn-danger rounded-pill px-4 py-2 text-uppercase">Get Started</a>
+        </div>
+        <div class="col-lg-6 text-center text-lg-end">
+          <img src="../Task Sec2/images/Image.png" class="img-fluid" alt="Task Manager preview on laptop and phone">
+        </div>
+
+      </div>
+    </div>
+  </header>
+  <section class="bg-danger text-white text-center py-5">
+    <div class="container py-lg-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="h3 fw-bold">Everything You Need to Stay Organized</h2>
+          <div class="row justify-content-center">
+            <div class="col-2 col-md-1">
+              <hr class="border-light border-2 opacity-100 my-3">
+            </div>
+          </div>
+          <p class="mb-4">
+            Create, manage, and track your tasks from one simple place.
+            Spend less time organizing and more time getting things done.
+          </p>
+          <a href="#features" class="btn btn-light rounded-pill px-4 text-uppercase">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="features" class="bg-white text-center py-5">
+    <div class="container py-lg-3">
+      <h2 class="h3 fw-bold">Manage Your Tasks Easily</h2>
+      <div class="row justify-content-center">
+        <div class="col-2 col-md-1">
+          <hr class="border-danger border-2 opacity-100 my-3">
+        </div>
+      </div>
+      <div class="row g-4 mt-3">
+        <div class="col-md-4">
+          <div class="display-6 text-danger">+</div>
+          <h3 class="h5 fw-bold mt-2">Create Tasks</h3>
+          <p class="text-secondary small mb-0">
+            Add new tasks with the information you need to organize your work.
+          </p>
+        </div>
+        <div class="col-md-4">
+          <div class="display-6 text-danger">&#10003;</div>
+          <h3 class="h5 fw-bold mt-2">Track Progress</h3>
+          <p class="text-secondary small mb-0">
+            View your tasks and keep track of what is pending or completed.
+          </p>
+        </div>
+        <div class="col-md-4">
+          <div class="display-6 text-danger">&#8635;</div>
+          <h3 class="h5 fw-bold mt-2">Update Anytime</h3>
+          <p class="text-secondary small mb-0">
+            Edit existing tasks or remove tasks that you no longer need.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-dark text-white text-center py-5">
+    <div class="container py-lg-3">
+      <h2 class="h3 fw-bold">Ready to Get Organized?</h2>
+      <p class="mb-4">Create an account and start managing your tasks today.</p>
+      <a href="register.html" class="btn btn-danger rounded-pill px-4 text-uppercase">Create Account</a>
+    </div>
+  </section>
+  <footer class="bg-white text-center text-secondary small py-3 mt-auto">
+    All rights reserved. &copy; 2026 Task Manager
+  </footer>
+</body>
+</html>

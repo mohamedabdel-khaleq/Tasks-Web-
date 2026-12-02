@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+                <div class="card border-0 shadow rounded-4">
+                    <div class="card-body p-4">
+                        <h1 class="h3 fw-bold text-center mb-4">Create an Account</h1>
+                        <div id="successMsg" class="alert alert-success d-none" role="alert"></div>
+                        <form id="signupForm" novalidate>
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName"
+                                    placeholder="Enter your full name">
+                                <div class="invalid-feedback" id="fullNameError"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="text" class="form-control" id="email" placeholder="Enter your email">
+                                <div class="invalid-feedback" id="emailError"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password"
+                                    placeholder="At least 8 characters">
+                                <div class="invalid-feedback" id="passwordError"></div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword"
+                                    placeholder="Re-enter your password">
+                                <div class="invalid-feedback" id="confirmPasswordError"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                        </form>
+                        <p class="text-center small mt-4 mb-0">
+                            Already have an account? <a href="signin.html">Sign in</a>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        function showError(inputId, errorId, message) {
+            document.getElementById(inputId).classList.add('is-invalid');
+            document.getElementById(errorId).textContent = message;
+        }
+        function clearError(inputId) {
+            document.getElementById(inputId).classList.remove('is-invalid');
+        }
+        function validateFullName() {
+            const name = document.getElementById('fullName').value.trim();
+            if (name.length < 3) {
+                showError('fullName', 'fullNameError', 'Full name must be at least 3 characters.');
+                return false;
+            }
+            clearError('fullName');
+            return true;
+        }
+        function validateEmail() {
+            const email = document.getElementById('email').value.trim();
+            const atIndex = email.indexOf('@');
+            const dotIndex = email.lastIndexOf('.');
+            const valid = atIndex > 0 && dotIndex > atIndex + 1 && dotIndex < email.length - 1;
+            if (!valid) {
+                showError('email', 'emailError', 'Email must contain "@" and "." (example: name@mail.com).');
+                return false;
+            }
+            clearError('email');
+            return true;
+        }
+        function validatePassword() {
+            const password = document.getElementById('password').value;
+            if (password.length < 8) {
+                showError('password', 'passwordError', 'Password must be at least 8 characters.');
+                return false;
+            }
+            clearError('password');
+            return true;
+        }
+        function validateConfirmPassword() {
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            if (confirm === '' || confirm !== password) {
+                showError('confirmPassword', 'confirmPasswordError', 'Passwords do not match.');
+                return false;
+            }
+            clearError('confirmPassword');
+            return true;
+        }
+        document.getElementById('signupForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const successMsg = document.getElementById('successMsg');
+            successMsg.classList.add('d-none');
+            const results = [
+                validateFullName(),
+                validateEmail(),
+                validatePassword(),
+                validateConfirmPassword()
+            ];
+
+            if (results.every(Boolean)) {
+                const user = {
+                    fullName: document.getElementById('fullName').value.trim(),
+                    email: document.getElementById('email').value.trim().toLowerCase(),
+                    password: document.getElementById('password').value
+                };
+                localStorage.setItem('user', JSON.stringify(user));
+
+                successMsg.textContent = 'Registration successful! You can now sign in.';
+                successMsg.classList.remove('d-none');
+                this.reset();
+            }
+        });
+
+        ['fullName', 'email', 'password', 'confirmPassword'].forEach(function (id) {
+            document.getElementById(id).addEventListener('input', function () {
+                clearError(id);
+            });
+        });
+    </script>
+</body>
+
+</html>

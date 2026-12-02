@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+
+                <div class="card border-0 shadow rounded-4">
+                    <div class="card-body p-4">
+
+                        <h1 class="h3 fw-bold text-center mb-4">Sign In</h1>
+
+                        <div id="resultMsg" class="alert d-none" role="alert"></div>
+
+                        <form id="signinForm" novalidate>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="text" class="form-control" id="email" placeholder="Enter your email">
+                                <div class="invalid-feedback" id="emailError"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password"
+                                    placeholder="Enter your password">
+                                <div class="invalid-feedback" id="passwordError"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                        </form>
+
+                        <p class="text-center small mt-4 mb-0">
+                            Don't have an account? <a href="signup.html">Sign up</a>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function showError(inputId, errorId, message) {
+            document.getElementById(inputId).classList.add('is-invalid');
+            document.getElementById(errorId).textContent = message;
+        }
+
+        function clearError(inputId) {
+            document.getElementById(inputId).classList.remove('is-invalid');
+        }
+
+        function showResult(message, type) {
+            const box = document.getElementById('resultMsg');
+            box.textContent = message;
+            box.className = 'alert alert-' + type;   // removes d-none and sets the color
+        }
+        function validateEmail() {
+            const email = document.getElementById('email').value.trim();
+            const atIndex = email.indexOf('@');
+            const dotIndex = email.lastIndexOf('.');
+            const valid = atIndex > 0 && dotIndex > atIndex + 1 && dotIndex < email.length - 1;
+
+            if (!valid) {
+                showError('email', 'emailError', 'Email must contain "@" and "." (example: name@mail.com).');
+                return false;
+            }
+            clearError('email');
+            return true;
+        }
+
+        function validatePassword() {
+            const password = document.getElementById('password').value;
+            if (password === '') {
+                showError('password', 'passwordError', 'Please enter your password.');
+                return false;
+            }
+            clearError('password');
+            return true;
+        }
+
+        function checkCredentials() {
+            const saved = JSON.parse(localStorage.getItem('user'));
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+
+            return saved !== null && saved.email === email && saved.password === password;
+        }
+
+        document.getElementById('signinForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            document.getElementById('resultMsg').className = 'alert d-none';
+
+            const results = [validateEmail(), validatePassword()];
+            if (!results.every(Boolean)) return;
+
+            if (checkCredentials()) {
+                showResult('Login successful!', 'success');
+            } else {
+                showResult('Incorrect email or password.', 'danger');
+            }
+        });
+
+        ['email', 'password'].forEach(function (id) {
+            document.getElementById(id).addEventListener('input', function () {
+                clearError(id);
+            });
+        });
+    </script>
+</body>
+
+</html>
